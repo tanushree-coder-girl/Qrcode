@@ -2,233 +2,396 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>QR Security Testing Dashboard</title>
+<title>QR Security Testing Dashboard</title>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background: #f5f5f5;
-            padding: 30px 15px;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        .container {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            max-width: 420px;
-            margin: auto;
-            box-shadow: 0 2px 10px #ddd;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    text-align: center;
+    padding: 25px 12px;
+}
 
-        h2 {
-            color: #222;
-        }
+.container {
+    max-width: 450px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px #ddd;
+}
 
-        #qrcode {
-            display: flex;
-            justify-content: center;
-            margin: 25px 0;
-            min-height: 200px;
-            align-items: center;
-        }
+h2 {
+    color: #222;
+}
 
-        .tests {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
 
-        button {
-            background: #222;
-            color: white;
-            border: none;
-            padding: 12px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+button {
+    background: #222;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 14px;
+}
 
-        button:hover {
-            background: #444;
-        }
+button:hover {
+    background: #444;
+}
 
-        .active {
-            background: #087b49;
-        }
+.tests {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
 
-        #payload {
-            background: #f1f1f1;
-            padding: 12px;
-            border-radius: 6px;
-            overflow-wrap: anywhere;
-            font-size: 13px;
-        }
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin: 25px auto;
+    min-height: 200px;
+    align-items: center;
+}
 
-        .download {
-            width: 100%;
-            margin-top: 15px;
-        }
-    </style>
+#payload {
+    background: #f1f1f1;
+    padding: 12px;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    text-align: left;
+}
+
+.section {
+    text-align: left;
+    margin-top: 20px;
+}
+
+.download {
+    margin-top: 15px;
+}
+
+.active {
+    background: #087b49;
+}
+
+small {
+    color: #666;
+}
+</style>
 </head>
 
 <body>
 
 <div class="container">
 
-    <h2>QR Security Testing</h2>
+<h2>QR Security Testing</h2>
 
-    <p>Select a test case to generate its QR code.</p>
+<p>Multi-scheme QR scanner testing dashboard</p>
 
-    <div id="qrcode"></div>
+<div id="qrcode"></div>
 
-    <h3 id="testName">Select a Test</h3>
+<h3 id="testName">HTTPS Test</h3>
 
-    <p>Encoded Payload:</p>
+<p>Encoded Payload:</p>
 
-    <div id="payload">No test selected</div>
+<div id="payload">No payload selected</div>
 
-    <br>
+<div class="tests">
 
-    <div class="tests">
+<button onclick="generateQR('https')">HTTPS URL</button>
 
-        <button onclick="generateQR('https')">
-            HTTPS URL
-        </button>
+<button onclick="generateQR('http')">HTTP URL</button>
 
-        <button onclick="generateQR('http')">
-            HTTP URL
-        </button>
+<button onclick="generateQR('javascript')">JavaScript URI</button>
 
-        <button onclick="generateQR('javascript')">
-            JavaScript URI
-        </button>
+<button onclick="generateQR('content')">Content URI</button>
 
-        <button onclick="generateQR('content')">
-            Content URI
-        </button>
+<button onclick="generateQR('file')">File URI</button>
 
-        <button onclick="generateQR('file')">
-            File URI
-        </button>
+<button onclick="generateQR('text')">Plain Text</button>
 
-        <button onclick="generateQR('text')">
-            Plain Text
-        </button>
+<button onclick="generateQR('website')">Personal Website</button>
 
-    </div>
+</div>
 
-    <button class="download" onclick="downloadQR()">
-        Download QR Code
-    </button>
+<hr>
+
+<h3>Custom Test Inputs</h3>
+
+<div class="section">
+
+<label>Custom URL</label>
+
+<input
+    type="url"
+    id="customURL"
+    value="https://node-xss-self-hosted.onrender.com/"
+    placeholder="https://example.com"
+>
+
+<button onclick="generateCustom('url')">
+Generate Custom URL QR
+</button>
+
+</div>
+
+<div class="section">
+
+<label>Custom Content Package Name</label>
+
+<input
+    type="text"
+    id="packageName"
+    value="com.example.test"
+    placeholder="com.example.app"
+>
+
+<button onclick="generateCustom('content')">
+Generate Content URI QR
+</button>
+
+</div>
+
+<div class="section">
+
+<label>Custom File Path</label>
+
+<input
+    type="text"
+    id="filePath"
+    value="/test/sample.txt"
+    placeholder="/path/to/file"
+>
+
+<button onclick="generateCustom('file')">
+Generate File URI QR
+</button>
+
+</div>
+
+<div class="section">
+
+<label>Custom Plain Text</label>
+
+<input
+    type="text"
+    id="customText"
+    placeholder="Enter custom text"
+>
+
+<button onclick="generateCustom('text')">
+Generate Text QR
+</button>
+
+</div>
+
+<button class="download" onclick="downloadQR()">
+Download QR Code
+</button>
 
 </div>
 
 <script>
 
-    // OLD NETFLIX QR CODE COMMENTED
-    /*
-    new QRCode(document.getElementById("qrcode"), {
-        text: "https://netflix.com",
-        width: 200,
-        height: 200
-    });
-    */
+// OLD NETFLIX QR CODE COMMENTED
+/*
+new QRCode(document.getElementById("qrcode"), {
+    text: "https://netflix.com",
+    width: 200,
+    height: 200
+});
+*/
 
-    const testCases = {
+// TEST CASES
 
-        https: {
-            name: "HTTPS URL",
-            payload: "https://example.com"
-        },
+const testCases = {
 
-        http: {
-            name: "HTTP URL",
-            payload: "http://example.com"
-        },
+    https: {
+        name: "HTTPS URL",
+        payload: "https://example.com"
+    },
 
-        javascript: {
-            name: "JavaScript URI",
-            payload: "javascript:alert('QR Security Test')"
-        },
+    http: {
+        name: "HTTP URL",
+        payload: "http://example.com"
+    },
 
-        content: {
-            name: "Content URI",
-            payload: "content://com.example.test/item/1"
-        },
+    javascript: {
+        name: "JavaScript URI (encoded only)",
+        payload: "javascript:alert('QR Security Test')"
+    },
 
-        file: {
-            name: "File URI",
-            payload: "file:///test/sample.txt"
-        },
+    content: {
+        name: "Content URI",
+        payload: "content://com.example.test/item/1"
+    },
 
-        text: {
-            name: "Plain Text",
-            payload: "Hello! QR Code Successfully Scanned!"
-        }
+    file: {
+        name: "File URI",
+        payload: "file:///test/sample.txt"
+    },
 
-    };
+    text: {
+        name: "Plain Text",
+        payload: "Hello! QR Code Successfully Scanned!"
+    },
 
-    function generateQR(type) {
-
-        const test = testCases[type];
-
-        if (!test) return;
-
-        const qr = document.getElementById("qrcode");
-
-        qr.innerHTML = "";
-
-        document.getElementById("testName").textContent =
-            test.name;
-
-        document.getElementById("payload").textContent =
-            test.payload;
-
-        new QRCode(qr, {
-            text: test.payload,
-            width: 200,
-            height: 200,
-            correctLevel: QRCode.CorrectLevel.M
-        });
-
-        document.querySelectorAll(".tests button")
-            .forEach(button => button.classList.remove("active"));
-
-        event.currentTarget.classList.add("active");
+    website: {
+        name: "Personal Website",
+        payload: "https://node-xss-self-hosted.onrender.com/"
     }
 
-    function downloadQR() {
+};
 
-        const qr = document.getElementById("qrcode");
+// GENERATE QR
 
-        const img = qr.querySelector("img");
-        const canvas = qr.querySelector("canvas");
+function generateQR(type) {
 
-        let imageURL;
+    const test = testCases[type];
 
-        if (img && img.src) {
-            imageURL = img.src;
-        } else if (canvas) {
-            imageURL = canvas.toDataURL("image/png");
-        } else {
-            alert("Generate a QR code first!");
+    if (!test) return;
+
+    renderQR(test.name, test.payload);
+}
+
+// CUSTOM INPUT GENERATOR
+
+function generateCustom(type) {
+
+    let payload = "";
+    let name = "";
+
+    if (type === "url") {
+
+        payload = document.getElementById("customURL").value.trim();
+        name = "Custom URL";
+
+        if (!/^https?:\/\/\S+$/i.test(payload)) {
+            alert("Enter a valid HTTP or HTTPS URL.");
             return;
         }
 
-        const link = document.createElement("a");
-
-        link.href = imageURL;
-        link.download = "qr-security-test.png";
-        link.click();
     }
 
-    // Default test
-    generateQR("https");
+    else if (type === "content") {
+
+        const packageName =
+            document.getElementById("packageName").value.trim();
+
+        if (!/^[a-zA-Z0-9_]+(\.[a-zA-Z0-9_]+)+$/.test(packageName)) {
+            alert("Enter a valid package name.");
+            return;
+        }
+
+        payload = "content://" + packageName + "/item/1";
+        name = "Custom Content URI";
+
+    }
+
+    else if (type === "file") {
+
+        const path =
+            document.getElementById("filePath").value.trim();
+
+        if (!path.startsWith("/")) {
+            alert("File path must start with /");
+            return;
+        }
+
+        payload = "file://" + path;
+        name = "Custom File URI";
+
+    }
+
+    else if (type === "text") {
+
+        payload =
+            document.getElementById("customText").value.trim();
+
+        if (!payload) {
+            alert("Enter some text.");
+            return;
+        }
+
+        name = "Custom Plain Text";
+    }
+
+    renderQR(name, payload);
+}
+
+// COMMON QR RENDER FUNCTION
+
+function renderQR(name, payload) {
+
+    const qr = document.getElementById("qrcode");
+
+    qr.innerHTML = "";
+
+    document.getElementById("testName").textContent = name;
+
+    document.getElementById("payload").textContent = payload;
+
+    new QRCode(qr, {
+        text: payload,
+        width: 200,
+        height: 200,
+        correctLevel: QRCode.CorrectLevel.M
+    });
+
+}
+
+// DOWNLOAD QR
+
+function downloadQR() {
+
+    const qr = document.getElementById("qrcode");
+
+    const img = qr.querySelector("img");
+    const canvas = qr.querySelector("canvas");
+
+    let imageURL;
+
+    if (img && img.src) {
+        imageURL = img.src;
+    } else if (canvas) {
+        imageURL = canvas.toDataURL("image/png");
+    } else {
+        alert("Generate QR code first!");
+        return;
+    }
+
+    const link = document.createElement("a");
+
+    link.href = imageURL;
+    link.download = "qr-security-test.png";
+
+    link.click();
+}
+
+// DEFAULT TEST
+
+generateQR("https");
 
 </script>
 
