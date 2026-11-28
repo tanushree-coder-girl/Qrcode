@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test Website QR Code</title>
+    <title>QR Security Testing</title>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -25,9 +25,7 @@
             box-shadow: 0 2px 10px #ddd;
         }
 
-        h2 {
-            color: #222;
-        }
+        h2 { color: #222; }
 
         #qrcode {
             display: flex;
@@ -42,6 +40,7 @@
             padding: 12px 20px;
             border-radius: 6px;
             cursor: pointer;
+            margin: 5px;
         }
     </style>
 </head>
@@ -50,53 +49,64 @@
 
 <div class="container">
 
-    <h2>Scan My QR Code</h2>
+    <h2>QR Scheme Security Test</h2>
 
-    <p>Scan this QR code to see the message.</p>
+    <p>Test QR scanner scheme validation</p>
 
     <div id="qrcode"></div>
 
-    <p>Hello! QR Code Successfully Scanned!</p>
+    <p id="status">Current Test: JavaScript URI</p>
 
-    <button onclick="downloadQR()">Download QR Code</button>
+    <button onclick="generateQR()">Generate Test QR</button>
+
+    <button onclick="downloadQR()">Download QR</button>
 
 </div>
 
 <script>
 
-    // OLD CODE COMMENTED
+    // OLD NETFLIX QR CODE COMMENTED
     /*
     new QRCode(document.getElementById("qrcode"), {
         text: "https://netflix.com",
         width: 200,
         height: 200
     });
-
-    function downloadQR() {
-        let img = document.querySelector("#qrcode img");
-        let link = document.createElement("a");
-        link.href = img.src;
-        link.download = "my-website-qr.png";
-        link.click();
-    }
     */
 
-    // NEW QR CODE - NO WEBSITE REDIRECT
-    new QRCode(document.getElementById("qrcode"), {
-        text: "Hello! QR Code Successfully Scanned!",
-        width: 200,
-        height: 200
-    });
+    function generateQR() {
 
-    // DOWNLOAD QR CODE
+        document.getElementById("qrcode").innerHTML = "";
+
+        // Harmless scheme-validation test string.
+        const testPayload = "javascript:alert('QR Security Test')";
+
+        new QRCode(document.getElementById("qrcode"), {
+            text: testPayload,
+            width: 200,
+            height: 200
+        });
+
+        document.getElementById("status").textContent =
+            "Current Test: JavaScript URI (encoded only)";
+    }
+
     function downloadQR() {
+
         let img = document.querySelector("#qrcode img");
+
+        if (!img) {
+            alert("Please generate QR code first!");
+            return;
+        }
 
         let link = document.createElement("a");
         link.href = img.src;
-        link.download = "my-qr-code.png";
+        link.download = "qr-security-test.png";
         link.click();
     }
+
+    generateQR();
 
 </script>
 
