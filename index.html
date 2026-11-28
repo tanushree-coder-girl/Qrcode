@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Test Website QR Code</title>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
@@ -14,6 +15,7 @@
             background: #f5f5f5;
             padding: 40px 15px;
         }
+
         .container {
             background: white;
             padding: 25px;
@@ -22,14 +24,17 @@
             margin: auto;
             box-shadow: 0 2px 10px #ddd;
         }
+
         h2 {
             color: #222;
         }
+
         #qrcode {
             display: flex;
             justify-content: center;
             margin: 25px 0;
         }
+
         button {
             background: #222;
             color: white;
@@ -40,47 +45,56 @@
         }
     </style>
 </head>
+
 <body>
 
 <div class="container">
-    <h2>Scan My Website</h2>
-    <p>Scan this QR code to see an alert.</p>
+
+    <h2>Scan My QR Code</h2>
+
+    <p>Scan this QR code to see the message.</p>
 
     <div id="qrcode"></div>
 
-    <p>JavaScript Alert QR</p>
+    <p>Hello! QR Code Successfully Scanned!</p>
 
     <button onclick="downloadQR()">Download QR Code</button>
+
 </div>
 
 <script>
 
-    // OLD CODE (COMMENTED)
+    // OLD CODE COMMENTED
     /*
     new QRCode(document.getElementById("qrcode"), {
         text: "https://netflix.com",
         width: 200,
         height: 200
     });
-    */
-
-    // NEW QR CODE
-    new QRCode(document.getElementById("qrcode"), {
-        text: window.location.href.split("?")[0] + "?scan=1",
-        width: 200,
-        height: 200
-    });
-
-    // SHOW ALERT WHEN QR IS SCANNED
-    if (new URLSearchParams(window.location.search).get("scan") === "1") {
-        alert("Hello! QR Code Successfully Scanned!");
-    }
 
     function downloadQR() {
         let img = document.querySelector("#qrcode img");
         let link = document.createElement("a");
         link.href = img.src;
         link.download = "my-website-qr.png";
+        link.click();
+    }
+    */
+
+    // NEW QR CODE - NO WEBSITE REDIRECT
+    new QRCode(document.getElementById("qrcode"), {
+        text: "Hello! QR Code Successfully Scanned!",
+        width: 200,
+        height: 200
+    });
+
+    // DOWNLOAD QR CODE
+    function downloadQR() {
+        let img = document.querySelector("#qrcode img");
+
+        let link = document.createElement("a");
+        link.href = img.src;
+        link.download = "my-qr-code.png";
         link.click();
     }
 
