@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Test Website QR Code</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -42,21 +44,37 @@
 
 <div class="container">
     <h2>Scan My Website</h2>
-    <p>Scan this QR code to visit my website.</p>
+    <p>Scan this QR code to see an alert.</p>
 
     <div id="qrcode"></div>
 
-    <p>netflix.com</p>
+    <p>JavaScript Alert QR</p>
 
     <button onclick="downloadQR()">Download QR Code</button>
 </div>
 
 <script>
+
+    // OLD CODE (COMMENTED)
+    /*
     new QRCode(document.getElementById("qrcode"), {
         text: "https://netflix.com",
         width: 200,
         height: 200
     });
+    */
+
+    // NEW QR CODE
+    new QRCode(document.getElementById("qrcode"), {
+        text: window.location.href.split("?")[0] + "?scan=1",
+        width: 200,
+        height: 200
+    });
+
+    // SHOW ALERT WHEN QR IS SCANNED
+    if (new URLSearchParams(window.location.search).get("scan") === "1") {
+        alert("Hello! QR Code Successfully Scanned!");
+    }
 
     function downloadQR() {
         let img = document.querySelector("#qrcode img");
@@ -65,6 +83,7 @@
         link.download = "my-website-qr.png";
         link.click();
     }
+
 </script>
 
 </body>
