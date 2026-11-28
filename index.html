@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Website QR Code</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f5f5f5;
+            padding: 40px 15px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 350px;
+            margin: auto;
+            box-shadow: 0 2px 10px #ddd;
+        }
+        h2 {
+            color: #222;
+        }
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            margin: 25px 0;
+        }
+        button {
+            background: #222;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Scan My Website</h2>
+    <p>Scan this QR code to visit my website.</p>
+
+    <div id="qrcode"></div>
+
+    <p>netflix.com</p>
+
+    <button onclick="downloadQR()">Download QR Code</button>
+</div>
+
+<script>
+    new QRCode(document.getElementById("qrcode"), {
+        text: "https://netflix.com",
+        width: 200,
+        height: 200
+    });
+
+    function downloadQR() {
+        let img = document.querySelector("#qrcode img");
+        let link = document.createElement("a");
+        link.href = img.src;
+        link.download = "my-website-qr.png";
+        link.click();
+    }
+</script>
+
+</body>
+</html>
